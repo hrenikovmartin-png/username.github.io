@@ -33,7 +33,7 @@ const color=p=>p==="."?0:(p===p.toUpperCase()?1:-1);
 const inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
 const name=(r,c)=>files[c]+(8-r);
 function parseFen(fen){const a=fen.split(/\s+/),b=Array(64).fill(".");a[0].split("/").forEach((row,r)=>{let c=0;for(const x of row){if(/[1-8]/.test(x))c+=+x;else b[r*8+c++]=x;}});return {b,turn:a[1]==="w"?1:-1,castle:a[2],ep:a[3]==="-"?null:a[3],half:+a[4],full:+a[5]};}
-function clone(s){return {b:s.b.slice(),turn:s.turn,castle:s.castle,ep:s.ep,half:s.half,full:s.full};}
+function clone(s){return {b:s.b.slice(),turn:s.turn,castle:s.castle,ep:s.ep,half:s.half,full:s.full,lastNotation:s.lastNotation};}
 function findKing(s,side){return s.b.indexOf(side===1?"K":"k");}
 function attacked(s,r,c,by){
  const pawnRow=r+(by===1?1:-1), pawn=by===1?"P":"p";
